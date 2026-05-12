@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light is the default. */
+:root {
+  --bg: #f7f7f9;
+  --bg-elev: #ffffff;
+  --bg-elev-2: #f1f1f4;
+  --border: #e5e5ea;
+  --border-strong: #d1d1d6;
+  --text: #18181b;
+  --text-dim: #52525b;
+  --text-faint: #8e8e93;
+  --accent: #7c3aed;
+  --accent-strong: #6d28d9;
+  --success: #059669;
+  --warn: #d97706;
+  --danger: #dc2626;
+
+  --grid-dot: rgba(0, 0, 0, 0.045);
+  --scrollbar-hover: #a1a1aa;
+  --shadow-glass:
+    0 1px 0 0 rgba(255, 255, 255, 0.6) inset,
+    0 0 0 1px var(--border),
+    0 8px 24px -14px rgba(15, 23, 42, 0.12);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a0a0b;
+  --bg-elev: #111113;
+  --bg-elev-2: #18181b;
+  --border: #232327;
+  --border-strong: #2f2f35;
+  --text: #ededef;
+  --text-dim: #a1a1aa;
+  --text-faint: #6b6b74;
+  --accent: #a78bfa;
+  --accent-strong: #8b5cf6;
+  --success: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+
+  --grid-dot: rgba(255, 255, 255, 0.025);
+  --scrollbar-hover: #3f3f46;
+  --shadow-glass:
+    0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+    0 0 0 1px var(--border),
+    0 8px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-feature-settings: "cv11", "ss01", "ss03";
+}
+
+.canvas-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--grid-dot) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 6px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
